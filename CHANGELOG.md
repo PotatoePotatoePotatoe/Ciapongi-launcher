@@ -1,5 +1,9 @@
 Wszystkie znaczące zmiany w projekcie CiapongiRP Launcher będą dokumentowane w tym pliku.
 
+## [2.0.4]
+### Zmieniono (Changed)
+- **Klasyczny, desktopowy wygląd launchera:** Usunięto efekty glassmorphismu (`backdrop-filter`), animowane kule gradientowe w tle, świecące obramowania oraz fioletowo-niebieskie gradienty. Zastąpiono je stonowaną grafitową paletą z wyraźnymi ramkami, jednolitymi przyciskami i płaskimi kartami (domyślny motyw *Grafit i Zieleń*).
+
 ## [2.0.3]
 ### Poprawiono (Fixed)
 - **Natywne okno wyboru katalogu gry na Linuksie (`kdialog` / `zenity`):** Zastąpiono problematyczny dialog GTK3 z `tauri-plugin-dialog` (który na Waylandzie/KDE w AppImage otwierał się ucięty w rogu ekranu i utrudniał wybór innych dysków) natywnym wywołaniem `kdialog` (KDE Plasma) lub `zenity` z wyczyszczonym środowiskiem AppImage (`clean_appimage_env`). Okno wyboru otwiera się teraz poprawnie na środku ekranu i pokazuje wszystkie zamontowane dyski oraz partycje w panelu bocznym.

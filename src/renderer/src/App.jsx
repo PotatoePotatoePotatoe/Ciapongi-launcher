@@ -31,25 +31,19 @@ import AddOfflineAccountModal from './components/AddOfflineAccountModal';
 function applyTheme(themeId, config) {
   if (themeId === 'custom' && config?.customColors) {
     const { primary, secondary } = config.customColors;
-    const hexToRgb = (hex) => ({
-      r: parseInt(hex.slice(1, 3), 16),
-      g: parseInt(hex.slice(3, 5), 16),
-      b: parseInt(hex.slice(5, 7), 16),
-    });
-    const { r: pr, g: pg, b: pb } = hexToRgb(primary);
-    const { r: sr, g: sg, b: sb } = hexToRgb(secondary);
     const root = document.documentElement;
     root.style.setProperty('--color-primary', primary);
-    root.style.setProperty('--color-primary-glow', `rgba(${pr},${pg},${pb},0.25)`);
+    root.style.setProperty('--color-primary-glow', 'transparent');
     root.style.setProperty('--color-secondary', secondary);
-    root.style.setProperty('--color-secondary-glow', `rgba(${sr},${sg},${sb},0.25)`);
-    root.style.setProperty('--gradient-primary', `linear-gradient(135deg, ${primary}, ${secondary})`);
-    const bgR = Math.max(0, Math.floor(pr * 0.04));
-    const bgG = Math.max(0, Math.floor(pg * 0.04));
-    const bgB = Math.max(0, Math.floor(pb * 0.07));
-    root.style.setProperty('--color-bg', `rgb(${bgR},${bgG},${bgB})`);
-    root.style.setProperty('--color-sidebar-bg', `rgba(${bgR},${bgG},${bgB},0.97)`);
-    document.body.style.background = `rgb(${bgR},${bgG},${bgB})`;
+    root.style.setProperty('--color-secondary-glow', 'transparent');
+    root.style.setProperty('--gradient-primary', primary);
+    root.style.setProperty('--grad-hover', `color-mix(in srgb, ${primary} 88%, white)`);
+    root.style.setProperty('--color-bg', '#16181d');
+    root.style.setProperty('--bg-main', '#16181d');
+    root.style.setProperty('--bg-card', '#1d2026');
+    root.style.setProperty('--bg-sidebar', '#121418');
+    root.style.setProperty('--color-sidebar-bg', '#121418');
+    document.body.style.background = '#16181d';
     return;
   }
   const theme = THEMES[themeId] || THEMES[DEFAULT_THEME];
@@ -302,14 +296,14 @@ function App() {
       {/* Baner aktualizacji launchera */}
       {launcherUpdateEvent && launcherUpdateEvent.status === 'downloading' && (
         <div style={{
-          background: 'linear-gradient(90deg, rgba(56,189,248,0.18), rgba(99,102,241,0.18))',
-          borderBottom: '1px solid rgba(56,189,248,0.3)',
+          background: '#1a2433',
+          borderBottom: '1px solid #2b3d54',
           padding: '6px 16px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           fontSize: '12px',
-          color: '#38bdf8',
+          color: '#7dd3fc',
           zIndex: 100
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -324,8 +318,8 @@ function App() {
 
       {launcherUpdateEvent && launcherUpdateEvent.status === 'installing' && (
         <div style={{
-          background: 'linear-gradient(90deg, rgba(34,197,94,0.18), rgba(56,189,248,0.18))',
-          borderBottom: '1px solid rgba(34,197,94,0.3)',
+          background: '#162920',
+          borderBottom: '1px solid #234736',
           padding: '7px 16px',
           display: 'flex',
           alignItems: 'center',
@@ -343,8 +337,8 @@ function App() {
 
       {launcherUpdateEvent && launcherUpdateEvent.status === 'downloaded' && (
         <div style={{
-          background: 'linear-gradient(90deg, rgba(34,197,94,0.18), rgba(16,185,129,0.18))',
-          borderBottom: '1px solid rgba(34,197,94,0.3)',
+          background: '#162920',
+          borderBottom: '1px solid #234736',
           padding: '6px 16px',
           display: 'flex',
           alignItems: 'center',
@@ -371,7 +365,7 @@ function App() {
         {/* Sidebar */}
         <div className="sidebar" style={{ position: 'relative' }}>
           <div className="sidebar-menu">
-            <div style={{ padding: '0 12px 24px', fontSize: '18px', fontWeight: '800', background: 'var(--gradient-primary)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', textAlign: 'center' }}>
+            <div style={{ padding: '4px 12px 16px', fontSize: '16px', fontWeight: '700', color: 'var(--text-main)', letterSpacing: '0.4px', borderBottom: '1px solid var(--border-color)', marginBottom: '10px' }}>
               CIAPONGI RP
             </div>
             <button className={`sidebar-btn ${activeTab === 'dashboard' ? 'active' : ''}`} onClick={() => setActiveTab('dashboard')}>
@@ -391,14 +385,12 @@ function App() {
               {(launcherUpdateStatus === 'available' || launcherUpdateStatus === 'downloaded') && (
                 <span style={{
                   position: 'absolute',
-                  top: '8px',
+                  top: '10px',
                   right: '10px',
-                  width: '8px',
-                  height: '8px',
+                  width: '7px',
+                  height: '7px',
                   borderRadius: '50%',
                   background: launcherUpdateStatus === 'downloaded' ? '#22c55e' : '#38bdf8',
-                  boxShadow: launcherUpdateStatus === 'downloaded' ? '0 0 6px #22c55e' : '0 0 6px #38bdf8',
-                  animation: 'pulse-badge 2s infinite',
                   display: 'inline-block',
                 }} title={launcherUpdateStatus === 'downloaded' ? 'Gotowe do instalacji!' : 'Dostępna aktualizacja launchera'} />
               )}

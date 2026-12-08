@@ -316,25 +316,19 @@ function Settings({ config, onSave }) {
 
   // Generuje i aplikuje CSS vars dla wlasnego koloru — podglad na zywo
   const applyCustomTheme = (primary, secondary) => {
-    const hexToRgb = (hex) => ({
-      r: parseInt(hex.slice(1,3), 16),
-      g: parseInt(hex.slice(3,5), 16),
-      b: parseInt(hex.slice(5,7), 16),
-    });
-    const { r: pr, g: pg, b: pb } = hexToRgb(primary);
-    const { r: sr, g: sg, b: sb } = hexToRgb(secondary);
     const root = document.documentElement;
     root.style.setProperty('--color-primary', primary);
-    root.style.setProperty('--color-primary-glow', `rgba(${pr},${pg},${pb},0.25)`);
+    root.style.setProperty('--color-primary-glow', 'transparent');
     root.style.setProperty('--color-secondary', secondary);
-    root.style.setProperty('--color-secondary-glow', `rgba(${sr},${sg},${sb},0.25)`);
-    root.style.setProperty('--gradient-primary', `linear-gradient(135deg, ${primary}, ${secondary})`);
-    const bgR = Math.max(0, Math.floor(pr * 0.04));
-    const bgG = Math.max(0, Math.floor(pg * 0.04));
-    const bgB = Math.max(0, Math.floor(pb * 0.07));
-    root.style.setProperty('--color-bg', `rgb(${bgR},${bgG},${bgB})`);
-    root.style.setProperty('--color-sidebar-bg', `rgba(${bgR},${bgG},${bgB},0.97)`);
-    document.body.style.background = `rgb(${bgR},${bgG},${bgB})`;
+    root.style.setProperty('--color-secondary-glow', 'transparent');
+    root.style.setProperty('--gradient-primary', primary);
+    root.style.setProperty('--grad-hover', `color-mix(in srgb, ${primary} 88%, white)`);
+    root.style.setProperty('--color-bg', '#16181d');
+    root.style.setProperty('--bg-main', '#16181d');
+    root.style.setProperty('--bg-card', '#1d2026');
+    root.style.setProperty('--bg-sidebar', '#121418');
+    root.style.setProperty('--color-sidebar-bg', '#121418');
+    document.body.style.background = '#16181d';
   };
 
   const handleSave = () => {
@@ -901,13 +895,12 @@ function Settings({ config, onSave }) {
                     onClick={installRecommendedModsPackage}
                     disabled={installingMods}
                     style={{
-                      width: '100%', padding: '12px', gap: '8px',
+                      width: '100%', padding: '11px', gap: '8px',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      background: 'linear-gradient(135deg, #0284c7 0%, #0d9488 100%)',
+                      background: 'var(--color-primary)',
                       color: '#ffffff', border: 'none', borderRadius: '8px',
-                      fontWeight: '700', fontSize: '13px',
+                      fontWeight: '600', fontSize: '13px',
                       cursor: installingMods ? 'wait' : 'pointer',
-                      boxShadow: '0 4px 12px rgba(2, 132, 199, 0.3)'
                     }}
                   >
                     {installingMods ? <RefreshCw size={16} className="spin" /> : <Sparkles size={16} />}

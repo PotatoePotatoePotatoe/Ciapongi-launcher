@@ -131,20 +131,20 @@ function Dashboard({ config, statusMessage, packSyncProgress, launchProgress, on
 
       {/* Banner główny */}
       <div className="glass-card" style={{
-        backgroundImage: `linear-gradient(rgba(13, 13, 20, 0.7), rgba(13, 13, 20, 0.9)), url(${ciapongiBg})`,
+        backgroundImage: `linear-gradient(rgba(22, 24, 29, 0.65), rgba(22, 24, 29, 0.92)), url(${ciapongiBg})`,
         backgroundPosition: 'center',
         backgroundSize: 'cover',
-        height: '220px',
+        height: '200px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
         gap: '8px',
-        padding: '32px'
+        padding: '24px 28px'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <img
             src="https://ciapongi.szablix.pl/instalacja/server-icon.png"
-            style={{ width: '64px', height: '64px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.1)' }}
+            style={{ width: '56px', height: '56px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)' }}
             alt="server-icon"
             onError={(e) => { e.target.style.display = 'none'; }}
           />
@@ -153,12 +153,12 @@ function Dashboard({ config, statusMessage, packSyncProgress, launchProgress, on
               <span className="badge badge-secondary">Ciapongi RP</span>
               <span className="badge badge-primary">Fabric {config.loaderVersion}</span>
             </div>
-            <h1 style={{ fontSize: '28px', fontWeight: '800', textShadow: '0 2px 10px rgba(0,0,0,0.5)', marginTop: '4px' }}>
+            <h1 style={{ fontSize: '24px', fontWeight: '700', marginTop: '4px' }}>
               Witaj na serwerze, {config.nickname}!
             </h1>
           </div>
         </div>
-        <p style={{ color: '#d1d5db', fontSize: '14px', maxWidth: '600px', textShadow: '0 1px 5px rgba(0,0,0,0.5)' }}>
+        <p style={{ color: '#d1d5db', fontSize: '13.5px', maxWidth: '600px' }}>
           Launcher automatycznie pobierze najnowszą paczkę modów z GitHub, skonfiguruje Javę oraz uruchomi grę. Możesz także dodać swoje własne mody!
         </p>
       </div>
@@ -167,45 +167,41 @@ function Dashboard({ config, statusMessage, packSyncProgress, launchProgress, on
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Sekcja startu gry */}
-          <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '24px', padding: '40px', width: '100%' }}>
+          <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '18px', padding: '28px', width: '100%' }}>
 
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div style={{ display: 'flex', gap: '12px' }}>
             <button
               className="btn btn-primary"
               onClick={onLaunch}
               disabled={isWorking || launchProgress.status === 'running'}
               style={{
-                width: launchProgress.status === 'running' ? '180px' : '240px',
-                height: '64px',
-                borderRadius: '32px',
-                fontSize: '18px',
-                letterSpacing: '0.5px',
-                gap: '12px',
-                boxShadow: isWorking ? 'none' : '0 8px 30px color-mix(in srgb, var(--color-primary) 40%, transparent)',
-                transition: 'all 0.3s ease'
+                minWidth: launchProgress.status === 'running' ? '180px' : '220px',
+                height: '48px',
+                borderRadius: '8px',
+                fontSize: '15px',
+                letterSpacing: '0.3px',
+                gap: '10px',
               }}
             >
               {isWorking ? (
-                <RefreshCw className="animate-spin" size={20} />
+                <RefreshCw className="animate-spin" size={18} />
               ) : (
-                <Play fill="currentColor" size={20} />
+                <Play fill="currentColor" size={18} />
               )}
               {getPlayButtonText()}
             </button>
 
             {launchProgress.status === 'running' && (
               <button
-                className="btn btn-primary fade-in"
+                className="btn btn-primary"
                 onClick={onKill}
                 style={{
-                  width: '140px',
-                  height: '64px',
-                  borderRadius: '32px',
-                  fontSize: '16px',
-                  letterSpacing: '0.5px',
+                  width: '130px',
+                  height: '48px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
                   gap: '8px',
-                  background: 'linear-gradient(135deg, #ef4444, #b91c1c)',
-                  boxShadow: '0 8px 30px rgba(239, 68, 68, 0.4)',
+                  background: '#dc2626',
                   border: 'none',
                   color: 'white',
                   cursor: 'pointer'
@@ -223,14 +219,13 @@ function Dashboard({ config, statusMessage, packSyncProgress, launchProgress, on
                 <span>Pobieranie plików...</span>
                 <span>{progress}%</span>
               </div>
-              <div style={{ height: '8px', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--border-color)' }}>
+              <div style={{ height: '8px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--border-color)' }}>
                 <div style={{
                   width: `${progress}%`,
                   height: '100%',
-                  background: 'linear-gradient(90deg, var(--color-primary), var(--color-secondary))',
+                  background: 'var(--color-primary)',
                   borderRadius: '4px',
-                  boxShadow: '0 0 10px rgba(6, 182, 212, 0.5)',
-                  transition: 'width 0.3s ease'
+                  transition: 'width 0.25s ease'
                 }}></div>
               </div>
               {showStats && (

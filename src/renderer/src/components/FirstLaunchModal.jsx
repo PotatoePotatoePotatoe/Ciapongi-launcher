@@ -63,10 +63,7 @@ function FirstLaunchModal({ config, onComplete }) {
 
   return (
     <div style={styles.overlay}>
-      <div className="glass-card fade-in" style={styles.card}>
-        {/* Decorative background glow */}
-        <div style={styles.glowOrb}></div>
-
+      <div className="glass-card" style={styles.card}>
         {screen === 'choice' && (
           <div style={styles.content}>
             <div style={styles.header}>
@@ -208,8 +205,7 @@ const styles = {
     left: 0,
     right: 0,
     bottom: 0,
-    background: 'rgba(5, 5, 8, 0.88)',
-    backdropFilter: 'blur(25px)',
+    background: 'rgba(12, 14, 18, 0.88)',
     zIndex: 2000,
     display: 'flex',
     alignItems: 'center',
@@ -217,23 +213,12 @@ const styles = {
   },
   card: {
     width: '100%',
-    maxWidth: '520px',
-    padding: '36px',
-    borderRadius: '24px',
-    boxShadow: '0 16px 48px rgba(0, 0, 0, 0.5)',
-    border: '1px solid rgba(255, 255, 255, 0.08)',
+    maxWidth: '500px',
+    padding: '28px',
+    borderRadius: '10px',
+    border: '1px solid var(--border-color)',
     position: 'relative',
     overflow: 'hidden',
-  },
-  glowOrb: {
-    position: 'absolute',
-    top: '-30%',
-    left: '-30%',
-    width: '160%',
-    height: '160%',
-    background: 'radial-gradient(circle, color-mix(in srgb, var(--color-primary) 5%, transparent) 0%, transparent 60%)',
-    zIndex: 0,
-    pointerEvents: 'none',
   },
   content: {
     position: 'relative',
@@ -244,17 +229,15 @@ const styles = {
   },
   header: {
     textAlign: 'center',
-    marginBottom: '28px',
+    marginBottom: '22px',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
   },
   title: {
-    fontSize: '24px',
-    fontWeight: '800',
-    background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
+    fontSize: '22px',
+    fontWeight: '700',
+    color: 'var(--text-main)',
     margin: '4px 0 8px 0',
   },
   subtitle: {

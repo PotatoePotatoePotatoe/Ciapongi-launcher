@@ -51,8 +51,7 @@ function VersionPickerModal({ isOpen, onClose, mod, onSelectVersion, isUpdating 
       left: 0,
       right: 0,
       bottom: 0,
-      background: 'rgba(0, 0, 0, 0.75)',
-      backdropFilter: 'blur(8px)',
+      background: 'rgba(12, 14, 18, 0.78)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -696,7 +695,7 @@ function MyMods({ config }) {
       {/* Pasek i lista dostępnych aktualizacji wyłącznie dla modów gracza */}
       {availableUpdates.length > 0 && activeType === 'mod' && (
         <div style={{
-          background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(59, 130, 246, 0.12))',
+          background: 'rgba(59, 130, 246, 0.10)',
           border: '1px solid rgba(168, 85, 247, 0.35)',
           borderRadius: '14px',
           padding: '16px 20px',
@@ -938,8 +937,7 @@ function MyMods({ config }) {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(10, 10, 15, 0.9)',
-            backdropFilter: 'blur(10px)',
+            background: 'rgba(18, 20, 26, 0.94)',
             border: '2px dashed var(--color-primary)',
             borderRadius: '16px',
             display: 'flex',
