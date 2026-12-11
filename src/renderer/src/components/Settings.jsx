@@ -174,16 +174,13 @@ function Settings({ config, onSave }) {
     setInstallStatus('Inicjalizacja pobierania pakietu optymalizacji...');
 
     const modsToInstall = [
-      { id: 'c2me-fabric', name: 'C2ME (Concurrent Chunk Management Engine)' },
       { id: 'badoptimizations', name: 'BadOptimizations' },
       { id: 'asyncparticles', name: 'AsyncParticles' },
       { id: 'lithium', name: 'Lithium' },
       { id: 'ferrite-core', name: 'FerriteCore' },
       { id: 'ebe', name: 'Enhanced Block Entities (EBE)' },
       { id: 'fastanim', name: 'FastAnim' },
-      { id: 'krypton', name: 'Krypton' },
-      { id: 'memoryleakfix', name: 'Memory Leak Fix' },
-      { id: 'noisium', name: 'Noisium' }
+      { id: 'krypton', name: 'Krypton' }
     ];
 
     let installedCount = 0;
@@ -212,7 +209,7 @@ function Settings({ config, onSave }) {
 
     setInstallingMods(false);
     if (errors.length === 0) {
-      setInstallStatus(`Pełen pakiet 10 modów optymalizacyjnych jest gotowy i aktywny! (${installedCount}/${modsToInstall.length})`);
+      setInstallStatus(`Pełen pakiet ${modsToInstall.length} modów optymalizacyjnych jest gotowy i aktywny! (${installedCount}/${modsToInstall.length})`);
     } else {
       setInstallStatus(`Zainstalowano/potwierdzono ${installedCount}/${modsToInstall.length} modów. Błędy: ${errors.join('; ')}`);
     }
@@ -866,25 +863,25 @@ function Settings({ config, onSave }) {
               <div style={{ marginTop: '8px', borderTop: '1px solid var(--border-color)', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--color-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                   <Zap size={14} />
-                  <span>Pełen Pakiet 10 Modyfikacji Optymalizacyjnych (Fabric + Create & MTR)</span>
+                  <span>Pakiet 7 Modyfikacji Optymalizacyjnych (Fabric + Create & MTR)</span>
                 </span>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   <div style={{ background: 'rgba(0,0,0,0.2)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>C2ME & Lithium</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Wielowątkowe ładowanie chunków dla pociągów & wysoki TPS silnika.</div>
+                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>Lithium</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Wysoki TPS silnika i optymalizacja logiki świata.</div>
                   </div>
                   <div style={{ background: 'rgba(0,0,0,0.2)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>FerriteCore & MemoryLeakFix</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Redukcja RAM modeli o 50% & ochrona przed wyciekami pamięci.</div>
+                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>FerriteCore & EBE</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Redukcja RAM modeli o 50% & optymalne modele stacji/skrzyń.</div>
                   </div>
                   <div style={{ background: 'rgba(0,0,0,0.2)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>EBE & BadOptimizations</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Optymalne modele stacji/skrzyń & stabilniejszy frametime i oświetlenie.</div>
+                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>BadOptimizations & Krypton</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Stabilniejszy frametime, oświetlenie i szybka sieć.</div>
                   </div>
                   <div style={{ background: 'rgba(0,0,0,0.2)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>Krypton, Noisium, FastAnim & AsyncParticles</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Szybka sieć, generator terenu, płynne animacje i cząsteczki dymu.</div>
+                    <div style={{ fontWeight: '700', fontSize: '12px', color: '#38bdf8' }}>FastAnim & AsyncParticles</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Płynne animacje oraz asynchroniczne cząsteczki dymu.</div>
                   </div>
                 </div>
 
@@ -904,7 +901,7 @@ function Settings({ config, onSave }) {
                     }}
                   >
                     {installingMods ? <RefreshCw size={16} className="spin" /> : <Sparkles size={16} />}
-                    <span>{installingMods ? 'Pobieranie i instalacja 10 modów...' : 'Zainstaluj automatycznie zalecany pakiet 10 modów optymalizacyjnych (1-Kliknięcie)'}</span>
+                    <span>{installingMods ? 'Pobieranie i instalacja 7 modów...' : 'Zainstaluj automatycznie zalecany pakiet 7 modów optymalizacyjnych (1-Kliknięcie)'}</span>
                   </button>
                   {installStatus && (
                     <div style={{

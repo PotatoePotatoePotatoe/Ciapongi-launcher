@@ -1,5 +1,9 @@
 Wszystkie znaczące zmiany w projekcie CiapongiRP Launcher będą dokumentowane w tym pliku.
 
+## [2.0.5]
+### Zmieniono (Changed)
+- **Odchudzony pakiet modów optymalizacyjnych (7 modów zamiast 10):** Usunięto z automatycznego instalatora zbędne na kliencie multiplayer i dublujące się modyfikacje (`C2ME`, `Noisium`, `MemoryLeakFix` — zastąpione przez `ModernFix` oraz wbudowane mechanizmy paczki). Pozostawiono sprawdzony zestaw: `Lithium`, `FerriteCore`, `EBE`, `BadOptimizations`, `Krypton`, `FastAnim` oraz `AsyncParticles`.
+
 ## [2.0.4]
 ### Zmieniono (Changed)
 - **Klasyczny, desktopowy wygląd launchera:** Usunięto efekty glassmorphismu (`backdrop-filter`), animowane kule gradientowe w tle, świecące obramowania oraz fioletowo-niebieskie gradienty. Zastąpiono je stonowaną grafitową paletą z wyraźnymi ramkami, jednolitymi przyciskami i płaskimi kartami (domyślny motyw *Grafit i Zieleń*).
