@@ -30,6 +30,25 @@ pub struct ReleaseInfo {
     pub source: &'static str,
 }
 
+pub fn cleanup_old_portable_binary() {
+    #[cfg(target_os = "windows")]
+    {
+        if let Ok(exe) = std::env::current_exe() {
+            let old_exe = exe.with_extension("exe.old");
+            if old_exe.exists() {
+                let _ = fs::remove_file(&old_exe);
+            }
+        }
+    }
+}
+
+fn is_windows_nsis_install() -> bool {
+    std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("uninstall.exe").exists()))
+        .unwrap_or(true)
+}
+
 pub fn pick_asset(assets: &[ReleaseAsset]) -> Option<&ReleaseAsset> {
     if cfg!(target_os = "windows") {
         let setup = assets
@@ -38,7 +57,11 @@ pub fn pick_asset(assets: &[ReleaseAsset]) -> Option<&ReleaseAsset> {
         let portable = assets
             .iter()
             .find(|a| !a.name.contains("Setup") && a.name.ends_with(".exe"));
-        return setup.or(portable);
+        return if is_windows_nsis_install() {
+            setup.or(portable)
+        } else {
+            portable.or(setup)
+        };
     }
 
     if cfg!(target_os = "linux") {
@@ -388,18 +411,48 @@ pub fn install_update_file(app: &AppHandle, state: &AppState, file: &Path) {
 
     #[cfg(target_os = "windows")]
     {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        let mut cmd = Command::new("cmd");
-        cmd.args(["/C", "start", ""])
-            .arg(file)
-            .creation_flags(CREATE_NO_WINDOW);
-        match cmd.spawn()
-        {
+        let file_name = file
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("");
+        let is_setup = file_name.contains("Setup");
+
+        if !is_setup {
+            if let Ok(current_exe) = std::env::current_exe() {
+                let old_exe = current_exe.with_extension("exe.old");
+                let _ = fs::remove_file(&old_exe);
+                if fs::rename(&current_exe, &old_exe).is_ok() {
+                    if fs::copy(file, &current_exe).is_ok() {
+                        let _ = fs::remove_file(file);
+                        let extra_args: Vec<String> = std::env::args().skip(1).collect();
+                        let _ = Command::new(&current_exe)
+                            .args(extra_args)
+                            .stdin(Stdio::null())
+                            .stdout(Stdio::null())
+                            .stderr(Stdio::null())
+                            .spawn();
+                        let app_clone = app.clone();
+                        tauri::async_runtime::spawn(async move {
+                            tokio::time::sleep(Duration::from_millis(250)).await;
+                            app_clone.exit(0);
+                        });
+                        return;
+                    } else {
+                        let _ = fs::rename(&old_exe, &current_exe);
+                    }
+                }
+            }
+        }
+
+        let mut cmd = Command::new(file);
+        if is_setup {
+            cmd.args(["/P", "/UPDATE", "/R"]);
+        }
+        match cmd.spawn() {
             Ok(_) => {
                 let app_clone = app.clone();
                 tauri::async_runtime::spawn(async move {
-                    tokio::time::sleep(Duration::from_millis(1500)).await;
+                    tokio::time::sleep(Duration::from_millis(300)).await;
                     app_clone.exit(0);
                 });
             }

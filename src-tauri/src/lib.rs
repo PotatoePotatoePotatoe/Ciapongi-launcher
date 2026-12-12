@@ -52,6 +52,8 @@ pub fn run() {
     #[cfg(target_os = "linux")]
     setup_linux_environment();
 
+    updater::cleanup_old_portable_binary();
+
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {

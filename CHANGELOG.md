@@ -1,5 +1,11 @@
 Wszystkie znaczące zmiany w projekcie CiapongiRP Launcher będą dokumentowane w tym pliku.
 
+## [2.0.6]
+### Poprawiono (Fixed)
+- **Bezobsługowa aktualizacja launchera na Windowsie (`/P /UPDATE /R`):** Instalator NSIS jest teraz uruchamiany bezpośrednio w trybie pasywnej aktualizacji (`/P /UPDATE /R`) zamiast ręcznego kreatora — nie wymaga ręcznego odinstalowywania poprzedniej wersji, nie duplikuje skrótów na pulpicie i automatycznie uruchamia launcher po zakończeniu podmiany plików.
+- **Automatyczna podmiana wersji Portable na Windowsie:** Jeśli użytkownik korzysta z przenośnego pliku `.exe` (bez `uninstall.exe`), aktualizator pobiera teraz wersję Portable zamiast instalatora `Setup.exe` i podmienia plik wykonywalny bezpośrednio na miejscu.
+- **Usunięcie pustych etykiet w instalatorze i deinstalatorze NSIS:** Wymuszono `installMode: "currentUser"` oraz pełny pakiet językowy w konfiguracji NSIS, eliminując brakujące teksty przy polach wyboru w kreatorze Tauri v2.
+
 ## [2.0.5]
 ### Zmieniono (Changed)
 - **Odchudzony pakiet modów optymalizacyjnych (7 modów zamiast 10):** Usunięto z automatycznego instalatora zbędne na kliencie multiplayer i dublujące się modyfikacje (`C2ME`, `Noisium`, `MemoryLeakFix` — zastąpione przez `ModernFix` oraz wbudowane mechanizmy paczki). Pozostawiono sprawdzony zestaw: `Lithium`, `FerriteCore`, `EBE`, `BadOptimizations`, `Krypton`, `FastAnim` oraz `AsyncParticles`.
